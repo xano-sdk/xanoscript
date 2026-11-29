@@ -38,10 +38,13 @@ export const JOIN_OPS = [".."];
 export const SEPERATOR_OPS = [
   "+", "-", "/", "*", "%", "=", "==", "===", "!=", "!==", "<", "<=", ">", ">=", "@>",
   "contains", "not contains", "overlaps", "not overlaps", "in", "not in", "includes", "not includes",
-  "ilike", "not ilike", "search",
+  "like", "not like", "ilike", "not ilike", "between", "not between", "search",
+  // Not regex, a where-clause comparison. `~` is in SYMBOL_OPS (outside a where it is
+  // concatenation); without this entry `!~` reads as a bare word and the clause is backticked.
+  "!~",
 ];
 export const GROUP_OPS = ["&&", "||"];
-export const WORD_OPS = ["contains", "overlaps", "in", "includes", "ilike", "search"];
+export const WORD_OPS = ["contains", "overlaps", "in", "includes", "like", "ilike", "between", "search"];
 
 export interface AssignResult {
   kind: string;

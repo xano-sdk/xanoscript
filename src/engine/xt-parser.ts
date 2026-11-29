@@ -499,7 +499,7 @@ function isNotEscapeSequence(lastCh: string | false, last2Ch: string | false): b
 const COMPARE_OPS = [
   "@>", ">=", "<=", ">", "<", "~", "!~", "!==", "!=", "===", "==", "?:", "??", "%",
   "includes", "not includes", "contains", "not contains", "in", "not in", "overlaps", "not overlaps",
-  "ilike", "not ilike", "between", "not between", "search",
+  "like", "not like", "ilike", "not ilike", "between", "not between", "search",
 ];
 
 const parseCache = new Map<string, ParsedResult>();
@@ -643,7 +643,9 @@ export function xtParse(str: string, type = ""): ParsedResult {
       case "n":
       case "o":
       case "s":
+      case "l":
       case "i":
+      case "b":
         if (!quoteMode) {
           const isBeginningOfPipe =
             ctypeAlpha(ch) ||
